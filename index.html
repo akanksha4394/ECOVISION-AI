@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#00a653" />
+<title>EcoVision AI — Smart Waste Management | v2</title>
+<style>
+:root{--green:#00b65a;--green-dark:#008b4b;--green-soft:#e8fff3;--blue:#2185ed;--orange:#f5a000;--ink:#172033;--muted:#687789;--line:#e5eaf0;--bg:#f7f9fc;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1120px;margin:0 auto;min-height:100vh;background:#fbfcfe;box-shadow:0 0 30px #1522380a}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 28px;background:linear-gradient(110deg,#fff,#effff6);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:14px;font-size:clamp(22px,3vw,34px);font-weight:800;letter-spacing:-1px}.logo{display:grid;place-items:center;width:58px;height:58px;border-radius:19px;background:linear-gradient(145deg,#08c96a,#00894d);color:#fff;font-size:30px;box-shadow:0 8px 18px #00b65a2b}.brand span span{color:var(--green-dark)}
+.saved{white-space:nowrap;border:1px solid #b7f1d5;border-radius:999px;background:#f0fff7;padding:12px 17px;color:#087346;font-weight:750}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 24px;background:#fff;border-bottom:1px solid var(--line)}
+nav button{padding:12px 8px;border-radius:14px;background:transparent;color:#6b7788;font-weight:650;font-size:16px}nav button.active{background:var(--green-soft);color:var(--green-dark)}nav button .nav-icon{display:block;font-size:22px;margin-bottom:4px}
+main{padding:28px;min-height:65vh}.intro{margin-bottom:24px}.intro h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.8px;margin:0 0 8px}.intro p{margin:0;color:var(--muted);font-size:17px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 2px 4px #17203308;margin-bottom:18px}.card h2{font-size:23px;margin:0 0 8px;letter-spacing:-.4px}.sub{color:var(--muted);margin:0 0 22px;line-height:1.5}.metric{display:flex;align-items:center;gap:18px}.metric-icon{width:76px;height:76px;display:grid;place-items:center;border-radius:18px;font-size:30px;flex-shrink:0;background:#d9ffea;color:#008b4b}.metric-icon.blue{background:#e0efff;color:#1466ce}.metric-icon.cyan{background:#d9fbff;color:#078ca1}.eyebrow{font-weight:750;color:#718093;font-size:13px;letter-spacing:.4px;text-transform:uppercase}.big{font-size:34px;font-weight:800;line-height:1.25;margin:2px 0}.green-text{color:#00995a;font-weight:650}.blue-text{color:#176dd0;font-weight:650}.cyan-text{color:#078ca1;font-weight:650}
+.primary{background:#00a94f;color:white;border-radius:14px;padding:14px 20px;font-weight:750;box-shadow:0 4px 10px #00b65a20}.primary:hover{background:#008e43}.secondary{background:#f1f5f9;color:#334155;border-radius:12px;padding:11px 15px;font-weight:650}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.progress-row{margin:20px 0}.progress-label{display:flex;justify-content:space-between;gap:12px;font-weight:650;margin-bottom:9px}.track{height:14px;background:#edf2f7;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px}.blue-fill{background:var(--blue)}.green-fill{background:var(--green)}.orange-fill{background:var(--orange)}.gray-fill{background:#91a3b5}
+.badge{display:inline-flex;padding:7px 12px;border-radius:99px;font-weight:750;font-size:13px;background:#e4f0ff;color:#1756a6}.badge.organic{background:#dcfce9;color:#087847}.badge.ewaste{background:#fff2c6;color:#97500b}.badge.landfill{background:#edf2f7;color:#475569}
+.note{padding:18px;border:1px solid #b9f2d8;background:#eafff4;border-radius:18px;display:flex;gap:15px;align-items:center;margin-top:22px}.note-icon{width:58px;height:58px;flex-shrink:0;border-radius:50%;background:#00a653;color:#fff;display:grid;place-items:center;font-size:25px}.note strong{font-size:18px;display:block;margin-bottom:5px}.note p{margin:0;color:#087346;line-height:1.5}
+.chart{height:250px;display:flex;align-items:end;justify-content:space-around;gap:10px;padding:10px 0 0;border-bottom:1px solid #edf1f5}.bar-wrap{height:100%;display:flex;flex:1;min-width:0;align-items:center;flex-direction:column;justify-content:end;gap:8px}.bar{height:190px;max-width:62px;width:100%;display:flex;flex-direction:column;justify-content:end;border-radius:8px 8px 0 0;overflow:hidden;background:#f8fafc}.bar-green{background:var(--green)}.bar-gray{background:#cbd6e2}.day{color:#6b7788;font-size:13px}.day.today{font-weight:800;color:#008b4b}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:600px;text-align:left}th{font-size:12px;letter-spacing:.5px;color:#718093;text-transform:uppercase;background:#f8fafc}td,th{padding:15px 12px;border-bottom:1px solid #edf1f5}td:first-child{font-weight:650}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field label{display:block;font-size:14px;font-weight:700;margin-bottom:7px}.field input,.field select{width:100%;padding:12px 13px;border:1px solid #dce3eb;border-radius:12px;background:white;color:var(--ink)}.empty{color:var(--muted);text-align:center;padding:24px}.drop{border:2px dashed #b8d9ca;background:#f5fff9;border-radius:20px;text-align:center;padding:28px 18px}.drop input{max-width:100%;margin-top:15px}.result{border:1px solid #c4f0d8;background:#f0fff7;padding:16px;border-radius:16px;margin-top:16px}.result strong{font-size:18px}footer{text-align:center;padding:25px 15px;color:#748194;border-top:1px solid var(--line);background:#fff;line-height:1.8}footer .globe{color:#00a653}
+.hidden{display:none!important}
+@media(max-width:700px){header{padding:14px;gap:8px}.logo{width:46px;height:46px;border-radius:15px;font-size:24px}.brand{gap:9px;font-size:22px}.saved{font-size:11px;padding:9px 10px}nav{padding:9px;gap:4px}nav button{font-size:13px;padding:10px 3px}main{padding:16px}.grid{grid-template-columns:1fr}.card{padding:19px;border-radius:20px}.metric-icon{width:62px;height:62px}.big{font-size:30px}.form-grid{grid-template-columns:1fr}.chart{gap:5px}.day{font-size:11px}}
+
+/* EcoVision AI v2 enhancements */
+:root{scroll-behavior:smooth}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #72d9a4;outline-offset:2px}
+.primary,.secondary,nav button{transition:transform .15s ease,background .15s ease,box-shadow .15s ease}
+.primary:active,.secondary:active{transform:scale(.98)}
+.utility-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.search-box{flex:1;min-width:190px;padding:12px 14px;border:1px solid #dce3eb;border-radius:12px;background:#fff;color:var(--ink)}
+.stat-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.mini-stat{background:linear-gradient(135deg,#fff,#f0fff7);border:1px solid #d8f3e4;border-radius:17px;padding:15px}
+.mini-stat .label{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:#6b7b8b;font-weight:750}
+.mini-stat .value{font-size:24px;font-weight:850;margin-top:5px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:20;background:#143c2b;color:#fff;padding:12px 18px;border-radius:14px;box-shadow:0 8px 30px #0002;max-width:calc(100vw - 28px);font-weight:650}
+.action-link{background:transparent;color:#087847;text-decoration:underline;padding:5px}
+.tiny-help{font-size:13px;color:var(--muted);line-height:1.5}
+body.dark-mode{--ink:#e8eef6;--muted:#a7b4c4;--line:#293648;--bg:#101722;--card:#172230;background:#0d141d}
+body.dark-mode .app,body.dark-mode main{background:#101722}
+body.dark-mode header,body.dark-mode nav,body.dark-mode footer,body.dark-mode .card{background:#172230}
+body.dark-mode .search-box,body.dark-mode .field input,body.dark-mode .field select,body.dark-mode #categoryFilter{background:#101722;color:#e8eef6;border-color:#344256}
+body.dark-mode th{background:#202d3c}
+body.dark-mode .mini-stat{background:#172b25;border-color:#285640}
+body.dark-mode .secondary{background:#293648;color:#e8eef6}
+@media(max-width:700px){.stat-strip{grid-template-columns:1fr}.mini-stat{padding:12px}.utility-row>*{flex:1}}
+
+
+.login-gate{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 10% 10%,#d9ffe9 0,#f4fff8 32%,#eef5ff 100%);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.login-shell{width:min(100%,980px);min-height:560px;display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid #dcebe3;border-radius:30px;overflow:hidden;box-shadow:0 25px 90px #103b251c}
+.login-side{padding:42px;background:linear-gradient(145deg,#008b4b,#00b65a);color:white;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.login-side:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff30;border-radius:50%;right:-100px;bottom:-120px;box-shadow:0 0 0 35px #ffffff0d,0 0 0 70px #ffffff08}
+.login-brand{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:850;letter-spacing:-.5px;position:relative;z-index:1}
+.login-brand-mark{width:48px;height:48px;border-radius:15px;background:#ffffff24;display:grid;place-items:center;font-size:27px}
+.login-side h2{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-1.3px;margin:36px 0 14px;position:relative;z-index:1}
+.login-side p{color:#e2ffed;line-height:1.7;font-size:16px;position:relative;z-index:1}
+.login-benefits{display:grid;gap:12px;position:relative;z-index:1}
+.login-benefit{display:flex;align-items:center;gap:10px;font-weight:650}
+.login-benefit span{width:28px;height:28px;border-radius:9px;background:#ffffff22;display:grid;place-items:center}
+.login-form-side{padding:42px;display:flex;flex-direction:column;justify-content:center}
+.login-form-side h1{font-size:30px;letter-spacing:-.8px;margin:0 0 8px;color:#172033}
+.login-form-side .lead{color:#687789;line-height:1.55;margin:0 0 26px}
+.login-field{margin-bottom:16px}
+.login-field label{display:block;color:#344256;font-size:14px;font-weight:750;margin-bottom:8px}
+.login-field input{width:100%;padding:14px 15px;border:1px solid #dbe4e9;border-radius:13px;background:#fbfdfc;color:#172033}
+.login-field input:focus{outline:3px solid #b5f2d0;border-color:#00a653}
+.login-submit{width:100%;background:#00a653;color:#fff;border-radius:13px;padding:15px;font-weight:800;margin-top:5px;box-shadow:0 8px 18px #00a65325}
+.login-submit:hover{background:#008b4b}
+.login-message{min-height:22px;color:#b42318;font-size:13px;line-height:1.5;margin-top:12px}
+.login-footnote{color:#8794a3;font-size:12px;line-height:1.5;margin-top:16px}
+.logout-button{background:#f1f5f9;color:#334155;border-radius:12px;padding:10px 13px;font-weight:700}
+.header-actions{display:flex;align-items:center;gap:9px}
+.user-chip{font-size:13px;color:#087346;font-weight:750;background:#eafff4;padding:9px 12px;border-radius:99px}
+@media(max-width:700px){.login-shell{grid-template-columns:1fr;min-height:unset;border-radius:22px}.login-side{padding:24px;min-height:230px}.login-side h2{font-size:30px;margin:22px 0 8px}.login-side p{margin:0 0 10px;font-size:14px}.login-benefits{display:none}.login-form-side{padding:26px}.login-form-side h1{font-size:26px}.login-brand{font-size:21px}.header-actions .user-chip{display:none}}
+
+</style>
+</head>
+<body>
+
+<div id="loginGate" class="login-gate">
+  <div class="login-shell">
+    <section class="login-side">
+      <div class="login-brand"><div class="login-brand-mark">♧</div><span>EcoVision <span style="color:#d5ffe6">AI</span></span></div>
+      <div>
+        <h2>A cleaner planet starts with you.</h2>
+        <p>Track your waste, make smarter recycling choices, and understand your environmental impact — all in one place.</p>
+      </div>
+      <div class="login-benefits">
+        <div class="login-benefit"><span>✓</span> Smart waste tracking</div>
+        <div class="login-benefit"><span>✓</span> Recycling guidance</div>
+        <div class="login-benefit"><span>✓</span> Environmental insights</div>
+      </div>
+    </section>
+    <section class="login-form-side">
+      <h1>Welcome back</h1>
+      <p class="lead">Sign in to continue to your EcoVision AI dashboard.</p>
+      <form id="loginForm">
+        <div class="login-field"><label for="loginName">Name or email</label><input id="loginName" name="loginName" type="text" autocomplete="username" placeholder="Enter your name or email" required maxlength="100"></div>
+        <div class="login-field"><label for="loginPassword">Password</label><input id="loginPassword" name="loginPassword" type="password" autocomplete="current-password" placeholder="Enter any password for demo" required minlength="1" maxlength="120"></div>
+        <button class="login-submit" type="submit">Sign in →</button>
+        <div id="loginMessage" class="login-message" aria-live="polite"></div>
+      </form>
+      <div class="login-footnote">Demo sign-in only: this page does not verify credentials or create a secure account. Do not use a real password.</div>
+    </section>
+  </div>
+</div>
+
+<div class="app" id="mainApp">
+<header>
+  <div class="brand"><div class="logo">♧</div><span>EcoVision <span>AI</span></span></div>
+  <div class="header-actions"><span class="user-chip" id="userChip">👤 Guest</span><div class="saved">🟢 <span id="headerSaved">14.2 kg CO₂ Saved</span></div><button class="logout-button" id="logoutBtn" type="button">Sign out</button></div>
+</header>
+<nav>
+  <button class="active" data-page="scanner"><span class="nav-icon">▣</span>Scanner</button>
+  <button data-page="tracker"><span class="nav-icon">▤</span>Tracker</button>
+  <button data-page="impact"><span class="nav-icon">▥</span>Impact</button>
+</nav>
+<main>
+<div class="stat-strip" aria-label="Waste summary">
+  <div class="mini-stat"><div class="label">Items logged</div><div class="value" id="totalItemsStat">5</div></div>
+  <div class="mini-stat"><div class="label">Waste tracked</div><div class="value" id="totalWeightStat">2.5 kg</div></div>
+  <div class="mini-stat"><div class="label">Diverted from landfill</div><div class="value" id="divertedStat">82%</div></div>
+</div>
+<div class="utility-row">
+  <button class="secondary" id="themeToggle" type="button">🌙 Dark mode</button>
+  <button class="secondary" id="exportCsv" type="button">⬇ Export CSV</button>
+  <button class="secondary" id="resetDemo" type="button">↺ Reset demo data</button>
+</div>
+<section id="scanner" class="page">
+  <div class="intro"><h1>AI Waste Scanner</h1><p>Identify waste, discover how to dispose of it, and make more sustainable choices.</p></div>
+  <div class="card">
+    <h2>Scan or identify waste</h2><p class="sub">Choose an image for a local demo, or enter the item name. This demo uses simple keyword matching, not a trained AI vision model.</p>
+    <div class="drop"><div style="font-size:38px">♻️</div><strong>Upload a waste image</strong><br><span class="sub">Select an image to preview it and then identify the item by name.</span><br><input type="file" id="wasteImage" accept="image/*"></div>
+    <div id="imagePreview" class="hidden" style="margin-top:14px"><img id="preview" alt="Selected waste" style="max-width:100%;max-height:220px;border-radius:14px"></div>
+    <div class="controls"><div class="field" style="flex:1;min-width:190px"><label for="itemName">Waste item name</label><input id="itemName" placeholder="e.g. plastic bottle, banana peel"></div><button class="primary" id="classifyBtn">Identify Waste</button></div>
+    <div id="scanResult" class="result hidden" aria-live="polite"></div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="metric"><div class="metric-icon blue">♻</div><div><div class="eyebrow">Recycling tip</div><div style="font-size:19px;font-weight:750">Keep recyclables clean</div><div class="sub" style="margin:5px 0 0">Rinse containers and separate materials when local rules require it.</div></div></div></div>
+    <div class="card"><div class="metric"><div class="metric-icon">🌱</div><div><div class="eyebrow">Small change, big impact</div><div style="font-size:19px;font-weight:750">Reduce and reuse first</div><div class="sub" style="margin:5px 0 0">Avoid single-use items and reuse things whenever practical.</div></div></div></div>
+  </div>
+</section>
+
+<section id="tracker" class="page hidden">
+  <div class="intro"><h1>Smart Waste Tracking</h1><p>Monitor your daily waste diversion, track bin fills, and log household or facility items.</p></div>
+  <button class="primary" id="showEntry">＋ Manual Entry</button>
+  <div id="entryPanel" class="card hidden" style="margin-top:18px">
+    <h2>Add a waste log</h2><p class="sub">Enter an item and its estimated weight. Your entries are saved in this browser on this device.</p>
+    <div class="form-grid">
+      <div class="field"><label for="logName">Item name</label><input id="logName" placeholder="e.g. cardboard box"></div>
+      <div class="field"><label for="logCategory">Category</label><select id="logCategory"><option>Recyclable</option><option>Organic</option><option>E-Waste</option><option>Landfill</option></select></div>
+      <div class="field"><label for="logWeight">Estimated weight (kg)</label><input id="logWeight" type="number" min="0.01" step="0.01" placeholder="0.5"></div>
+    </div>
+    <div class="controls"><button class="primary" id="saveLog">Save entry</button><button class="secondary" id="cancelEntry">Cancel</button></div>
+    <div id="entryMessage" class="sub" aria-live="polite"></div>
+  </div>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><div class="eyebrow"><span class="badge">RECYCLABLES</span></div><div class="big" id="recyclePercent">68%</div><div class="progress-row"><div class="progress-label"><span id="recycleWeight">13.6 / 20 kg</span></div><div class="track"><div class="fill blue-fill" id="recycleBar" style="width:68%"></div></div></div><div class="sub">▣ Next pickup: check your local collection schedule</div></div>
+    <div class="card"><div class="eyebrow"><span class="badge organic">COMPOST / ORGANIC</span></div><div class="big" id="organicPercent">45%</div><div class="progress-row"><div class="progress-label"><span id="organicWeight">6.7 / 15 kg</span></div><div class="track"><div class="fill green-fill" id="organicBar" style="width:45%"></div></div></div><div class="sub">♨ Compost only suitable food and garden waste</div></div>
+    <div class="card"><div class="eyebrow"><span class="badge ewaste">E-WASTE & SPECIAL</span></div><div class="big" id="ewastePercent">25%</div><div class="progress-row"><div class="progress-label"><span id="ewasteWeight">2.5 / 10 kg</span></div><div class="track"><div class="fill orange-fill" id="ewasteBar" style="width:25%"></div></div></div><div class="sub">⌖ Use an authorised e-waste drop-off centre</div></div>
+    <div class="card"><div class="eyebrow"><span class="badge landfill">GENERAL LANDFILL</span></div><div class="big" id="landfillPercent">30%</div><div class="progress-row"><div class="progress-label"><span id="landfillWeight">6 / 20 kg</span></div><div class="track"><div class="fill gray-fill" id="landfillBar" style="width:30%"></div></div></div><div class="sub green-text">↘ Aim to reduce non-recyclable waste</div></div>
+  </div>
+  <div class="card"><h2>Recent Waste Logs</h2><div class="controls"><input id="logSearch" class="search-box" type="search" placeholder="Search waste items..." aria-label="Search waste items"><select id="categoryFilter" class="field" style="padding:11px;border:1px solid #dce3eb;border-radius:12px"><option value="All Categories">All Categories</option><option>Recyclable</option><option>Organic</option><option>E-Waste</option><option>Landfill</option></select></div>
+    <div class="table-wrap"><table><thead><tr><th>Item name</th><th>Category</th><th>Est. weight</th><th>Logged</th><th></th></tr></thead><tbody id="logRows"></tbody></table></div>
+  </div>
+</section>
+
+<section id="impact" class="page hidden">
+  <div class="intro"><h1>Environmental Impact Dashboard</h1><p>Explore estimated sustainability metrics and resource conservation from your waste tracking.</p></div>
+  <div class="grid">
+    <div class="card"><div class="metric"><div class="metric-icon">♧</div><div><div class="eyebrow">CO₂ emissions avoided</div><div class="big" id="co2Metric">14.2 kg</div><div class="green-text">+2.4 kg this week</div></div></div></div>
+    <div class="card"><div class="metric"><div class="metric-icon blue">◷</div><div><div class="eyebrow">Diversion rate</div><div class="big" id="diversionMetric">82%</div><div class="blue-text">Recycled or composted waste</div></div></div></div>
+    <div class="card"><div class="metric"><div class="metric-icon">🌲</div><div><div class="eyebrow">Tree equivalent</div><div class="big" id="treeMetric">0.7 Trees</div><div class="sub" style="margin:4px 0 0">Illustrative annual carbon absorption equivalent</div></div></div></div>
+    <div class="card"><div class="metric"><div class="metric-icon cyan">💧</div><div><div class="eyebrow">Water conserved</div><div class="big">340 L</div><div class="cyan-text">Via plastic & paper recycling</div></div></div></div>
+  </div>
+  <div class="card"><h2>Weekly Waste Diversion</h2><p class="sub">Recycled & composted vs. landfill (illustrative kg)</p><div class="controls"><span style="display:flex;align-items:center;gap:7px"><span style="width:13px;height:13px;background:#00b65a;border-radius:3px"></span>Diverted</span><span style="display:flex;align-items:center;gap:7px"><span style="width:13px;height:13px;background:#cbd6e2;border-radius:3px"></span>Landfill</span></div>
+    <div class="chart" aria-label="Weekly waste chart"><div class="bar-wrap"><div class="bar"><div class="bar-gray" style="height:20%"></div><div class="bar-green" style="height:48%"></div></div><span class="day">Mon</span></div><div class="bar-wrap"><div class="bar"><div class="bar-gray" style="height:13%"></div><div class="bar-green" style="height:58%"></div></div><span class="day">Tue</span></div><div class="bar-wrap"><div class="bar"><div class="bar-gray" style="height:28%"></div><div class="bar-green" style="height:35%"></div></div><span class="day">Wed</span></div><div class="bar-wrap"><div class="bar"><div class="bar-gray" style="height:15%"></div><div class="bar-green" style="height:65%"></div></div><span class="day">Thu</span></div><div class="bar-wrap"><div class="bar"><div class="bar-gray" style="height:28%"></div><div class="bar-green" style="height:52%"></div></div><span class="day">Fri</span></div><div class="bar-wrap"><div class="bar"><div class="bar-gray" style="height:18%"></div><div class="bar-green" style="height:60%"></div></div><span class="day">Sat</span></div><div class="bar-wrap"><div class="bar"><div class="bar-gray" style="height:13%"></div><div class="bar-green" style="height:49%"></div></div><span class="day today">Today</span></div></div>
+  </div>
+  <div class="card"><h2>Material Breakdown</h2><p class="sub">Distribution of scanned and logged waste streams</p>
+    <div class="progress-row"><div class="progress-label"><span>🔵 Plastics & Metals</span><span>44%</span></div><div class="track"><div class="fill blue-fill" style="width:44%"></div></div></div>
+    <div class="progress-row"><div class="progress-label"><span>🟢 Organic & Compost</span><span>38%</span></div><div class="track"><div class="fill green-fill" style="width:38%"></div></div></div>
+    <div class="progress-row"><div class="progress-label"><span>🟠 E-Waste & Batteries</span><span>8%</span></div><div class="track"><div class="fill orange-fill" style="width:8%"></div></div></div>
+    <div class="progress-row"><div class="progress-label"><span>⚪ Non-Recyclable Landfill</span><span>10%</span></div><div class="track"><div class="fill gray-fill" style="width:10%"></div></div></div>
+    <div class="note"><div class="note-icon">♙</div><div><strong>Zero-Waste Pioneer Badge</strong><p>Keep diverting waste from landfills to build a greener community!</p></div></div>
+  </div>
+</section>
+</main>
+<footer>© 2026 EcoVision AI – Smart Waste Management Platform.<br>Built for a cleaner, circular economy <span class="globe">◎</span></footer>
+</div>
+<script>
+
+// Front-end demo login gate (not secure authentication).
+const loginGate = document.getElementById("loginGate");
+const mainApp = document.getElementById("mainApp");
+function showDashboard(user){
+  loginGate.style.display="none";
+  mainApp.style.display="block";
+  document.getElementById("userChip").textContent="👤 "+user;
+  try{sessionStorage.setItem("ecovision-demo-user",user)}catch(err){}
+}
+function showLogin(){
+  loginGate.style.display="flex";
+  mainApp.style.display="none";
+  try{sessionStorage.removeItem("ecovision-demo-user")}catch(err){}
+}
+document.getElementById("loginForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const user=document.getElementById("loginName").value.trim();
+  const pass=document.getElementById("loginPassword").value;
+  const msg=document.getElementById("loginMessage");
+  if(!user||!pass){msg.textContent="Please enter your name/email and a password.";return}
+  showDashboard(user);
+  msg.textContent="";
+});
+document.getElementById("logoutBtn").addEventListener("click",showLogin);
+try{
+ const existingUser=sessionStorage.getItem("ecovision-demo-user");
+ if(existingUser)showDashboard(existingUser);else{mainApp.style.display="none"}
+}catch(err){mainApp.style.display="none"}
+
+const $ = (id) => document.getElementById(id);
+const sampleLogs = [
+ {id:1,name:"Aluminum Soda Cans (x4)",category:"Recyclable",weight:0.2,date:"Today"},
+ {id:2,name:"Vegetable Peels & Coffee Grounds",category:"Organic",weight:1.1,date:"Today"},
+ {id:3,name:"Corrugated Shipping Box",category:"Recyclable",weight:0.8,date:"Yesterday"},
+ {id:4,name:"Old USB Charging Cables",category:"E-Waste",weight:0.3,date:"Yesterday"},
+ {id:5,name:"Multilayer Crisp Wrapper",category:"Landfill",weight:0.1,date:"Yesterday"}
+];
+let logs = [...sampleLogs];
+try {
+  const stored = localStorage.getItem("ecovision-v2-logs");
+  if (stored) {
+    const parsed = JSON.parse(stored);
+    if (Array.isArray(parsed)) logs = parsed;
+  }
+} catch (err) { /* Local storage may be unavailable in private browsing. */ }
+document.querySelectorAll("nav button").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b===btn));
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("hidden",p.id!==btn.dataset.page));
+ window.scrollTo({top:0,behavior:"smooth"});
+}));
+$("wasteImage").addEventListener("change",e=>{
+ const file=e.target.files&&e.target.files[0]; if(!file)return;
+ if(!file.type.startsWith("image/"))return;
+ $("preview").src=URL.createObjectURL(file); $("imagePreview").classList.remove("hidden");
+});
+function classify(name){
+ const n=name.toLowerCase();
+ if(/battery|usb|cable|charger|phone|laptop|electronic|circuit|bulb/.test(n))return {cat:"E-Waste",color:"#f5a000",tip:"Do not put electronics or batteries in regular bins. Take them to an authorised e-waste collection point."};
+ if(/peel|food|vegetable|fruit|coffee|tea bag|leaf|leaves|garden|eggshell|eggshells/.test(n))return {cat:"Organic / Compost",color:"#00b65a",tip:"Suitable food or garden scraps can often be composted. Avoid meat or dairy unless your local composting service accepts them."};
+ if(/plastic|bottle|can|aluminum|aluminium|metal|paper|cardboard|box|glass|jar|newspaper|tin/.test(n))return {cat:"Recyclable",color:"#2185ed",tip:"Empty and clean the item, then check your local recycling rules because accepted materials vary by area."};
+ return {cat:"General / Check locally",color:"#91a3b5",tip:"Check the item's local disposal guidance. If it is contaminated or made of mixed materials, it may not be accepted for recycling."};
+}
+$("classifyBtn").addEventListener("click",()=>{
+ const name=$("itemName").value.trim(); if(!name){$("itemName").focus();return}
+ const r=classify(name); $("scanResult").classList.remove("hidden");
+ $("scanResult").innerHTML=`<div class="eyebrow">Suggested category</div><strong style="color:${r.color}">${r.cat}</strong><p style="margin:8px 0 0;line-height:1.5">${r.tip}</p><div class="controls"><button class="primary" id="addScanned">＋ Add to tracker</button></div>`;
+ $("addScanned").addEventListener("click",()=>{logs.unshift({id:Date.now(),name,category:r.cat.includes("Organic")?"Organic":r.cat==="E-Waste"?"E-Waste":r.cat==="Recyclable"?"Recyclable":"Landfill",weight:0.2,date:"Today"});renderLogs();updateMetrics();$("entryMessage").textContent="Scanned item added to Recent Waste Logs (estimated 0.2 kg).";});
+});
+$("showEntry").addEventListener("click",()=>{$("entryPanel").classList.toggle("hidden")});
+$("cancelEntry").addEventListener("click",()=>{$("entryPanel").classList.add("hidden")});
+$("saveLog").addEventListener("click",()=>{
+ const name=$("logName").value.trim(), category=$("logCategory").value, weight=Number($("logWeight").value);
+ if(!name||!Number.isFinite(weight)||weight<=0){$("entryMessage").textContent="Please enter an item name and a weight greater than 0.";return}
+ logs.unshift({id:Date.now(),name,category,weight,date:"Today"});renderLogs();updateMetrics();
+ $("entryMessage").textContent="Entry saved successfully."; $("logName").value="";$("logWeight").value="";$("entryPanel").classList.add("hidden");
+});
+$("categoryFilter").addEventListener("change",renderLogs);
+function renderLogs(){
+ const filter=$("categoryFilter").value;
+ const term=($("logSearch")?.value || "").trim().toLowerCase();
+ const shown=logs.filter(l=>(filter==="All Categories"||l.category===filter) &&
+   (!term || String(l.name).toLowerCase().includes(term) || String(l.category).toLowerCase().includes(term)));
+ try { localStorage.setItem("ecovision-v2-logs", JSON.stringify(logs)); } catch (err) {}
+ $("totalItemsStat").textContent=logs.length;
+ const totalWeight=logs.reduce((sum,l)=>sum+(Number(l.weight)||0),0);
+ $("totalWeightStat").textContent=totalWeight.toFixed(1)+" kg";
+ $("logRows").innerHTML=shown.length?shown.map(l=>`<tr><td>${escapeHTML(l.name)}</td><td><span class="badge ${l.category==="Organic"?"organic":l.category==="E-Waste"?"ewaste":l.category==="Landfill"?"landfill":""}">${escapeHTML(l.category)}</span></td><td>${l.weight.toFixed(2)} kg</td><td>${l.date}</td><td><button class="secondary" data-delete="${l.id}" aria-label="Delete ${escapeHTML(l.name)}">Delete</button></td></tr>`).join(""):`<tr><td colspan="5" class="empty">No logs in this category yet.</td></tr>`;
+ document.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>{logs=logs.filter(l=>l.id!==Number(b.dataset.delete));renderLogs();updateMetrics()}));
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function updateMetrics(){
+ const sums={Recyclable:0,Organic:0,"E-Waste":0,Landfill:0};logs.forEach(l=>{if(sums[l.category]!==undefined)sums[l.category]+=l.weight});
+ const config=[["Recyclable",20,"recycle"],["Organic",15,"organic"],["E-Waste",10,"ewaste"],["Landfill",20,"landfill"]];
+ config.forEach(([cat,goal,prefix])=>{const val=sums[cat],pct=Math.min(100,Math.round(val/goal*100));$(prefix+"Percent").textContent=pct+"%";$(prefix+"Weight").textContent=val.toFixed(1)+" / "+goal+" kg";$(prefix+"Bar").style.width=pct+"%"});
+ const diverted=sums.Recyclable+sums.Organic, total=diverted+sums["E-Waste"]+sums.Landfill;
+ const rate=total?Math.round(diverted/total*100):0; $("diversionMetric").textContent=rate+"%";
+ $("divertedStat").textContent=rate+"%";
+ const co2=diverted*1.04; $("co2Metric").textContent=co2.toFixed(1)+" kg";$("headerSaved").textContent=co2.toFixed(1)+" kg CO₂ Saved";$("treeMetric").textContent=(co2/20).toFixed(1)+" Trees";
+}
+// Search, export, theme, and reset utilities.
+$("logSearch").addEventListener("input", renderLogs);
+$("themeToggle").addEventListener("click",()=>{
+  document.body.classList.toggle("dark-mode");
+  const enabled=document.body.classList.contains("dark-mode");
+  $("themeToggle").textContent=enabled?"☀️ Light mode":"🌙 Dark mode";
+  try{localStorage.setItem("ecovision-v2-dark",enabled?"1":"0")}catch(err){}
+});
+try {
+  if(localStorage.getItem("ecovision-v2-dark")==="1"){
+    document.body.classList.add("dark-mode"); $("themeToggle").textContent="☀️ Light mode";
+  }
+} catch(err){}
+$("exportCsv").addEventListener("click",()=>{
+  const rows=[["Item name","Category","Weight (kg)","Logged"],...logs.map(l=>[l.name,l.category,Number(l.weight).toFixed(2),l.date])];
+  const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+  const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8;"});
+  const url=URL.createObjectURL(blob); const a=document.createElement("a");
+  a.href=url;a.download="ecovision-waste-logs.csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+});
+$("resetDemo").addEventListener("click",()=>{
+  if(!confirm("Reset all waste logs to the original demo entries?"))return;
+  logs=[...sampleLogs]; $("logSearch").value=""; $("categoryFilter").value="All Categories";
+  renderLogs();updateMetrics();
+  $("entryMessage").textContent="Demo data restored.";
+});
+renderLogs();
+updateMetrics();
+</script>
+</body>
+</html>
